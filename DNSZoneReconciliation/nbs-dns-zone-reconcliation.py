@@ -52,10 +52,10 @@ class DNSZoneReconciliation(Script):
                     for RECORD_OBJECT in CANDIDATE_RECORDS:
                         self.log_info(f"Start inspect {RECORD_OBJECT} for simmiliarity")
 
-                        if RECORD_OBJECT.fqdn.endswith("." + CANDIDATE_DNS_ZONE + "."):
+                        if RECORD_OBJECT.fqdn == CANDIDATE_DNS_ZONE + ".":
                             self.log_info(f"Record {RECORD_OBJECT.id} need to be reasign", RECORD_OBJECT)
 
-                        elif RECORD_OBJECT.fqdn == CANDIDATE_DNS_ZONE + ".":
+                        elif RECORD_OBJECT.fqdn.endswith("." + CANDIDATE_DNS_ZONE + "."):
                             self.log_info(f"Record {RECORD_OBJECT.id} need to be removed.", RECORD_OBJECT)
                             
                         else:
