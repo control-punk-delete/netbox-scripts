@@ -53,10 +53,19 @@ class DNSZoneReconciliation(Script):
                         self.log_info(f"Start inspect {RECORD_OBJECT} for simmiliarity", RECORD_OBJECT)
 
                         if RECORD_OBJECT.fqdn == CANDIDATE_DNS_ZONE + ".":
-                            self.log_info(f"Record {RECORD_OBJECT.id} need to be reasign", RECORD_OBJECT)
-
-                        elif RECORD_OBJECT.fqdn.endswith("." + CANDIDATE_DNS_ZONE + "."):
                             self.log_info(f"Record {RECORD_OBJECT.id} need to be removed.", RECORD_OBJECT)
+                            RECORD_OBJECT.delete()
+                            
+                        elif RECORD_OBJECT.fqdn.endswith("." + CANDIDATE_DNS_ZONE + "."):
+                            self.log_info(f"Record {RECORD_OBJECT.id} need to be reasign", RECORD_OBJECT)
+                            RECORD_OBJECT.snapshot()                      # знімок для change log  
+                            RECORD_OBJECT.zone = NEW_DNS_ZONE_OBJECT  
+                            RECORD_OBJECT._changelog_message = "Moved to new zone"  # опційно  
+                            RECORD_OBJECT.full_clean()  
+                            RECORD_OBJECT.save()
+                            self.log_info(f"Record {RECORD_OBJECT.id} reasigned to new DNS Zone {NEW_DNS_ZONE_OBJECT.id}", RECORD_OBJECT)
+
+                            
                             
                         else:
                             self.log_info(f"The are no action needed for {RECORD_OBJECT.fqdn}", RECORD_OBJECT)
