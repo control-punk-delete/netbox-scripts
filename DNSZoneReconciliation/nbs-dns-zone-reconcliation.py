@@ -58,9 +58,12 @@ class DNSZoneReconciliation(Script):
                             
                         elif RECORD_OBJECT.fqdn.endswith("." + NEW_DNS_ZONE + "."):
                             self.log_info(f"Record {RECORD_OBJECT.id} need to be reasign", RECORD_OBJECT)
+                            
                             RECORD_OBJECT.snapshot()                      # знімок для change log  
-                            RECORD_OBJECT.zone = NEW_DNS_ZONE_OBJECT  
-                            RECORD_OBJECT._changelog_message = "Moved to new zone"  # опційно  
+                            RECORD_OBJECT.zone = NEW_DNS_ZONE_OBJECT
+                            RECORD_OBJECT.name = RECORD_OBJECT.fqdn[: -len("." + NEW_DNS_ZONE) + "." ]
+
+                            RECORD_OBJECT._changelog_message = "Moved to new zone with update"  # опційно  
                             RECORD_OBJECT.full_clean()  
                             RECORD_OBJECT.save()
                             self.log_info(f"Record {RECORD_OBJECT.id} reasigned to new DNS Zone {NEW_DNS_ZONE_OBJECT.id}", RECORD_OBJECT)
