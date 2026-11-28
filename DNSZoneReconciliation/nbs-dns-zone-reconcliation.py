@@ -61,7 +61,7 @@ class DNSZoneReconciliation(Script):
                             
                             RECORD_OBJECT.snapshot()                      # знімок для change log  
                             RECORD_OBJECT.zone = NEW_DNS_ZONE_OBJECT
-                            RECORD_OBJECT.name = RECORD_OBJECT.fqdn[: -len("." + NEW_DNS_ZONE) + "." ]
+                            RECORD_OBJECT.name = RECORD_OBJECT.fqdn[: -len("." + NEW_DNS_ZONE + ".") ]
 
                             RECORD_OBJECT._changelog_message = "Moved to new zone with update"  # опційно  
                             RECORD_OBJECT.full_clean()  
