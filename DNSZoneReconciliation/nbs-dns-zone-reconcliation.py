@@ -43,7 +43,7 @@ class DNSZoneReconciliation(Script):
 
                 CANDIDATE_RECORDS = Record.objects.filter(zone_id=CANDIDATE_DNS_ZONE_OBJECT.id, type=RecordTypeChoices.A)
 
-                if not CANDIDATE_RECORDS:
+                if not CANDIDATE_RECORDS or CANDIDATE_RECORDS == []:
                     self.log_info(f"The are no DNS Records type A exist")
                 
                 else:
