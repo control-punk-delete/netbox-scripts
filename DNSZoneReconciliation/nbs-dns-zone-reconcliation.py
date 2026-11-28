@@ -71,7 +71,7 @@ class DNSZoneReconciliation(Script):
 
 
             else:
-                self.log_info(f"The are no DNS Zone in netbox for candidate {CANDIDATE}")
+                self.log_info(f"The are no DNS Zone in netbox for candidate {CANDIDATE_DNS_ZONE}")
 
             # Для кандидата зони, отримати перелік Рекордів
             # Для кожного Рекорда перевірити чи він 
