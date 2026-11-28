@@ -47,7 +47,7 @@ class DNSZoneReconciliation(Script):
                     self.log_info(f"The are no DNS Records type A exist")
                 
                 else:
-                    self.log_info(f"DNS Records: {CANDIDATE_RECORDS}")
+                    self.log_info(f"The are {len(CANDIDATE_RECORDS)} DNS Records: {CANDIDATE_RECORDS.values("id", "fqdn")}")
 
                 
 
