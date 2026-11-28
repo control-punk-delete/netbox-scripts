@@ -33,13 +33,13 @@ class DNSZoneReconciliation(Script):
 
         while zone_tier != 2:
             zone_tier -= 1
-            CANDIDATE = ".".join(NEW_DNS_ZONE_SPLITTED[NEW_DNS_ZONE_TIER - zone_tier:])
-            self.log_info(f"Posible zone to check: {CANDIDATE}")
+            CANDIDATE_DNS_ZONE = ".".join(NEW_DNS_ZONE_SPLITTED[NEW_DNS_ZONE_TIER - zone_tier:])
+            self.log_info(f"Posible zone to check: {CANDIDATE_DNS_ZONE}")
 
-            CANDIDATE_DNS_ZONE_OBJECT = Zone.objects.filter(name=CANDIDATE).first()
+            CANDIDATE_DNS_ZONE_OBJECT = Zone.objects.filter(name=CANDIDATE_DNS_ZONE).first()
 
             if CANDIDATE_DNS_ZONE_OBJECT:
-                self.log_info(f"Candidate {CANDIDATE} zone exist with id: {CANDIDATE_DNS_ZONE_OBJECT.id}", CANDIDATE_DNS_ZONE_OBJECT)
+                self.log_info(f"Candidate {CANDIDATE_DNS_ZONE} zone exist with id: {CANDIDATE_DNS_ZONE_OBJECT.id}", CANDIDATE_DNS_ZONE_OBJECT)
 
                 CANDIDATE_RECORDS = Record.objects.filter(zone_id=CANDIDATE_DNS_ZONE_OBJECT.id, type=RecordTypeChoices.A)
 
@@ -48,6 +48,19 @@ class DNSZoneReconciliation(Script):
                 
                 else:
                     self.log_info(f"The are {len(CANDIDATE_RECORDS)} DNS Records: {CANDIDATE_RECORDS.values("id", "fqdn")}")
+
+                    for RECORD_OBJECT in CANDIDATE_RECORDS:
+                        self.log_info(f"Start inspect {RECORD_OBJECT} for simmiliarity")
+
+                        if RECORD_OBJECT.fqdn.endswith("." + CANDIDATE_DNS_ZONE + "."):
+                            self.log_info(f"Record {RECORD_OBJECT.id} need to be reasign", RECORD_OBJECT)
+
+                        elif RECORD_OBJECT.fqdn == CANDIDATE_DNS_ZONE + ".":
+                            self.log_info(f"Record {RECORD_OBJECT.id} need to be removed.", RECORD_OBJECT)
+                            
+                        else:
+                            self.log_info(f"The are no action needed for {RECORD_OBJECT.fqdn}", RECORD_OBJECT)
+                            continue 
 
                 
 
