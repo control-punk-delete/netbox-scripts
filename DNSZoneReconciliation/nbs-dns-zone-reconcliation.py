@@ -50,7 +50,7 @@ class DNSZoneReconciliation(Script):
                     self.log_info(f"The are {len(CANDIDATE_RECORDS)} DNS Records: {CANDIDATE_RECORDS.values("id", "fqdn")}")
 
                     for RECORD_OBJECT in CANDIDATE_RECORDS:
-                        self.log_info(f"Start inspect {RECORD_OBJECT} for simmiliarity")
+                        self.log_info(f"Start inspect {RECORD_OBJECT} for simmiliarity", RECORD_OBJECT)
 
                         if RECORD_OBJECT.fqdn == CANDIDATE_DNS_ZONE + ".":
                             self.log_info(f"Record {RECORD_OBJECT.id} need to be reasign", RECORD_OBJECT)
